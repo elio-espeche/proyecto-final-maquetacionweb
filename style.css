@@ -1,0 +1,243 @@
+ 
+/* normalizacion */
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box; /* mantiene el alto y ancho a pesar del margin y padding */
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow';
+    text-decoration: none; /* esto quita el subrayado de los enlaces */
+    color: rgb(255, 255, 255);
+}
+body{
+    background-color:black;
+}
+header{
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 100; /* hace que el header se muestre por encima */
+    width: 100%;
+    display: flex; /* para que los elementos se pongan en linea */
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 3%;
+    background-color: black;
+}
+.logo{
+    font-weight: 800; /* grueso de las letras */
+    font-size: 30px;
+}
+.navlist {
+    display: flex;
+}
+.navlist a {
+    margin-left: 60px;
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: all .5s ease;
+}
+.navlist a:hover {
+   border-bottom: 2px solid white; 
+}
+#menu-icons{
+ display: none;   
+/* en none para que se vea cuando la pagina este colapsada*/
+}
+#menu-icons{
+    font-size: 35px;
+    z-index: 101; 
+    /* sobre el header */
+    cursor: pointer; /* cursor sobre la manito */
+}
+#menu-toggle{
+    display: none;
+}
+#menu-1{
+    display: none;
+}
+.hero{
+    width: 100%;
+    min-height: 100vh; /* Ocupa toda la pantalla */
+    
+    /* Tu degradado se queda acá */
+    background: linear-gradient(245.59deg, #203f46 0%, #2e646d 25%, #557c85 75%);
+    
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+
+    /* CAMBIO CLAVE: Espacio para que el Header negro no tape el texto */
+    padding: 100px 10% 20px 10%;
+}
+section{
+    padding: 0 8%;
+}
+h1{
+ font-family: "Roboto Mono", monospace;
+    font-size: 14px;
+    line-height: normal;
+    margin: 0;
+} 
+.hero-img{
+width: 100%; /* Ocupa su celda del grid */
+    max-width: 500px; /* Tamaño máximo que quieras */
+    display: flex;
+    justify-content: center;
+}
+
+.hero.text h5{
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+.hero-text h4{
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+.hero-text p {
+    font-size: 80%;
+    margin-top: 40px
+}
+.hero-img img {
+    width: 100%;
+    height: auto; /* Mantiene la proporción */
+    border-radius: 20px; /* Opcional: le da un toque moderno */
+    box-shadow: 0 0 20px rgb(255, 255, 255);
+    transition: all 0.5s linear;
+}
+
+.hero-img img:hover 
+{
+width: 450px;
+opacity: 0.6;
+}
+.hero-text a{
+    display: inline-block;
+    background-color: rgb(88, 94, 87);
+    border: 1px solid transparent;
+    padding: 15px;
+    line-height: 1.4;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 300px;
+    text-transform: uppercase;
+    transition: all 0.5s ease;
+}
+.hero-text a:hover{
+    background-color: transparent;
+    border: 1px solid white;
+    transform: translateX(8px);
+}
+.hero-text a.video{
+    background-color: transparent;
+    border: 1px solid white;
+    margin-left: 20px;
+}
+.icons{
+    position: absolute;
+    top: 50vh;
+    padding: 0 3%;
+    transform: translateY(-50%);
+}
+.icons i{
+    display: block;
+    margin: 26px 0;
+    font-size: 24px;
+    transition: all 0.5s ease;
+}
+.icons i:hover{
+    transform: translateY(-5px);
+    color: darkgreen;
+}
+.scroll-down{
+    position: absolute;
+    position: 6%;
+    right: 3%;
+}
+.scroll-down i{
+    display: block;
+     padding: 12px;
+    margin: 26px;
+    font-size: 24px;
+    background-color: #21383d;
+    border-radius: 30px;
+    transition: all .5s ease;
+}
+.scroll-down i:hover{
+    transform: translateX(-5px);
+    
+}
+/* vamos a hacer el sitio web responsive */
+@media (max-width:992)
+{
+    section{
+        padding: 0 3%;
+        transition: .2s;
+    }
+    .icons {
+        display: none;
+    }
+    .hero-text{
+        padding-top: 0;
+    }
+    .hero-img{
+       text-align: center;
+     }
+    .hero-img img{
+         width: 80%;
+        margin: 10% 0 0 10%;
+    }
+    
+    .icons{
+        display: none;
+    }
+    .hero-text p {
+        font-size: 70%;
+    }
+    .scroll-down{
+        display: none;
+    }
+
+} 
+@media (max-width: 768px){
+    #menu-icon{
+        display: block;
+
+    }
+    .hero-text{
+        text-align: center;
+        padding-top: 100px;
+    }
+    .hero-img img{
+        margin: 0;
+
+    }
+    .hero{
+        height: 100%;
+        gap: 1rem;
+        grid-template-columns: 1fr;
+    }
+    .navlist{
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        width: 200px;
+        height: 180px;
+        background-color: #06272e;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 20px;
+        transition: all .5 ease-out;
+    }
+    .navlist a {
+        margin: 7px 0;
+        display: block;
+    }
+    #menu-toggle :checked + label.menu-icon-action + ul {
+        right: 0;
+    }
+}
